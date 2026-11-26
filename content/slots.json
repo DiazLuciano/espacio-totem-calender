@@ -1,0 +1,66 @@
+{
+  "slots": [
+    {
+      "date": "2026-11-25",
+      "start": "14:00",
+      "end": "16:00",
+      "status": "occupied",
+      "activity": "Yoga",
+      "activityLink": "https://instagram.com/profe.yoga",
+      "note": "Clase de Hatha"
+    },
+    {
+      "date": "2026-11-26",
+      "start": "10:00",
+      "end": "12:00",
+      "status": "maintenance",
+      "activity": "",
+      "activityLink": "",
+      "note": "Limpieza / obra"
+    },
+    {
+      "date": "2026-11-27",
+      "start": "18:00",
+      "end": "20:00",
+      "status": "occupied",
+      "activity": "Cerámica",
+      "activityLink": "https://instagram.com/ceramica.totem",
+      "note": "Taller abierto, cupos limitados"
+    },
+    {
+      "date": "2026-11-28",
+      "start": "11:00",
+      "end": "14:00",
+      "status": "free",
+      "activity": "",
+      "activityLink": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-02",
+      "start": "09:00",
+      "end": "11:00",
+      "status": "free",
+      "activity": "",
+      "activityLink": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-03",
+      "start": "17:00",
+      "end": "19:00",
+      "status": "occupied",
+      "activity": "Ilustración",
+      "activityLink": "https://instagram.com/taller.ilustracion",
+      "note": "Encuentro mensual"
+    },
+    {
+      "status": "occupied",
+      "date": "2026-11-25",
+      "start": "07:00",
+      "end": "11:00",
+      "activity": "Ceramica - Paula",
+      "activityLink": "https://www.instagram.com/espacio.totem.ok/"
+    }
+  ]
+}

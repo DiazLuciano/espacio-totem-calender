@@ -1,0 +1,107 @@
+# ---------------------------------------------------------------------------
+# Configuración de Decap CMS para Espacio Totem
+# Panel de administración: https://TU-SITIO.netlify.app/admin/
+#
+# Backend: Git Gateway (Netlify Identity). El login lo hacen únicamente las
+# personas invitadas desde el dashboard de Netlify. Los visitantes del sitio
+# no se autentican: el calendario público es solo de lectura.
+# ---------------------------------------------------------------------------
+backend:
+  name: git-gateway
+  # ⚠️ Tiene que coincidir con la rama principal de tu repositorio.
+  branch: main
+
+  # Mensajes de commit opcionales (ayudan a leer el historial del repo):
+  commit_messages:
+    create: 'CMS: crea {{collection}} "{{slug}}"'
+    update: 'CMS: actualiza {{collection}} "{{slug}}"'
+    delete: 'CMS: elimina {{collection}} "{{slug}}"'
+    uploadMedia: 'CMS: sube "{{path}}"'
+    deleteMedia: 'CMS: elimina "{{path}}"'
+
+# Descomentá esta línea para editar el contenido en local con `npx decap-server`.
+# Solo se activa cuando abrís /admin en localhost; en producción se ignora.
+# local_backend: true
+
+# Carpeta donde se guardan las imágenes que se suban desde el panel.
+media_folder: 'public/uploads'
+public_folder: '/uploads'
+
+collections:
+  - name: 'agenda'
+    label: 'Agenda'
+    label_singular: 'Turno'
+    description: >-
+      Turnos que se publican en el calendario: libres, ocupados por
+      emprendedores o en mantenimiento. Al guardar, Decap hace un commit a
+      content/slots.json y Netlify vuelve a publicar el sitio.
+    files:
+      - name: 'slots'
+        label: 'Turnos del calendario'
+        file: 'content/slots.json'
+        description: >-
+          Cada elemento de la lista es un bloque horario. Los turnos ocupados
+          muestran la actividad y su link; los libres muestran el botón de
+          WhatsApp; los de mantenimiento no tienen acción.
+        fields:
+          - label: 'Turnos'
+            name: 'slots'
+            widget: 'list'
+            label_singular: 'Turno'
+            collapsed: true
+            summary: '{{fields.date}} · {{fields.start}}–{{fields.end}} · {{fields.status}}'
+            fields:
+              - label: 'Fecha'
+                name: 'date'
+                widget: 'datetime'
+                date_format: 'YYYY-MM-DD'
+                time_format: false
+                format: 'YYYY-MM-DD'
+                picker_utc: true
+                hint: 'Día del turno (formato YYYY-MM-DD).'
+
+              - label: 'Hora de inicio'
+                name: 'start'
+                widget: 'string'
+                pattern:
+                  - '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+                  - 'Usá formato de 24 horas, por ejemplo 14:00'
+                hint: 'Formato HH:mm (24 h). Ejemplo: 14:00'
+
+              - label: 'Hora de fin'
+                name: 'end'
+                widget: 'string'
+                pattern:
+                  - '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+                  - 'Usá formato de 24 horas, por ejemplo 16:00'
+                hint: 'Tiene que ser posterior a la hora de inicio. Ejemplo: 16:00'
+
+              - label: 'Estado'
+                name: 'status'
+                widget: 'select'
+                default: 'free'
+                options:
+                  - { label: 'Libre', value: 'free' }
+                  - { label: 'Ocupado', value: 'occupied' }
+                  - { label: 'Mantenimiento', value: 'maintenance' }
+
+              - label: 'Actividad'
+                name: 'activity'
+                widget: 'string'
+                required: false
+                hint: 'Solo para turnos ocupados. Ejemplo: Yoga, Cerámica, Taller de ilustración.'
+
+              - label: 'Link del perfil'
+                name: 'activityLink'
+                widget: 'string'
+                required: false
+                pattern:
+                  - '^https?://.+'
+                  - 'Ingresá una URL completa, por ejemplo https://instagram.com/tu.perfil'
+                hint: 'Instagram, web u otro perfil del emprendedor. Se abre en una pestaña nueva.'
+
+              - label: 'Nota'
+                name: 'note'
+                widget: 'string'
+                required: false
+                hint: 'Texto corto opcional. Se muestra como tooltip (y como detalle en el bloque).'
