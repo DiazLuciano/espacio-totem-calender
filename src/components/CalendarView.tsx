@@ -38,21 +38,24 @@ function renderEventContent(arg: EventContentArg) {
 }
 
 function buildEvents(slots: Slot[]): EventInput[] {
-  return slots.map((slot) => {
-    const url = getSlotHref(slot)
+  // El calendario público solo muestra turnos ocupados: free y maintenance no se renderizan.
+  return slots
+    .filter((slot) => slot.status === 'occupied')
+    .map((slot) => {
+      const url = getSlotHref(slot)
 
-    return {
-      id: slot.id,
-      title: `${slot.start}–${slot.end} · ${slot.activity ?? statusLabel[slot.status]}`,
-      start: parseSlotDateTime(slot.date, slot.start),
-      end: parseSlotDateTime(slot.date, slot.end),
-      allDay: false,
-      // FullCalendar envuelve el evento en un <a> cuando hay url: así el bloque
-      // entero es clickeable y podemos abrirlo en una pestaña nueva sin anidar links.
-      ...(url ? { url } : {}),
-      extendedProps: { slot },
-    }
-  })
+      return {
+        id: slot.id,
+        title: `${slot.start}–${slot.end} · ${slot.activity ?? statusLabel[slot.status]}`,
+        start: parseSlotDateTime(slot.date, slot.start),
+        end: parseSlotDateTime(slot.date, slot.end),
+        allDay: false,
+        // FullCalendar envuelve el evento en un <a> cuando hay url: así el bloque
+        // entero es clickeable y podemos abrirlo en una pestaña nueva sin anidar links.
+        ...(url ? { url } : {}),
+        extendedProps: { slot },
+      }
+    })
 }
 
 export function CalendarView({ slots }: CalendarViewProps) {
@@ -86,7 +89,7 @@ export function CalendarView({ slots }: CalendarViewProps) {
 
   const handleEventDidMount = useCallback((arg: EventMountArg) => {
     const slot = arg.event.extendedProps.slot as Slot | undefined
-    if (!slot || slot.status === 'maintenance') return
+    if (!slot) return
 
     const anchor =
       arg.el instanceof HTMLAnchorElement ? arg.el : arg.el.querySelector('a')

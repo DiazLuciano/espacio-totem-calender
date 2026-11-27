@@ -1,6 +1,5 @@
 import slotsFile from '../../content/slots.json'
 import { SLOT_STATUSES, type Slot, type SlotStatus } from '../types'
-import { buildWhatsAppLink } from './whatsapp'
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/
@@ -91,13 +90,7 @@ export function loadSlots(): Slot[] {
   return parseSlots(slotsFile)
 }
 
-/** URL a la que lleva un turno, si tiene una acción asociada. */
+/** URL a la que lleva un turno ocupado, si tiene un perfil asociado. */
 export function getSlotHref(slot: Slot): string | undefined {
-  if (slot.status === 'free') {
-    return buildWhatsAppLink(slot.date, slot.start, slot.end)
-  }
-  if (slot.status === 'occupied') {
-    return slot.activityLink
-  }
-  return undefined
+  return slot.status === 'occupied' ? slot.activityLink : undefined
 }

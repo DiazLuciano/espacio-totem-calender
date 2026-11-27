@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { Slot } from '../types'
 import { formatLongDate } from '../utils/date'
 import { getSlotHref } from '../utils/slots'
-import { ExternalLinkIcon, WhatsAppIcon } from './icons'
+import { ExternalLinkIcon } from './icons'
 
 interface SlotBlockProps {
   slot: Slot
@@ -46,6 +46,10 @@ function SlotWrapper({ slot, href, className, children }: SlotWrapperProps) {
   )
 }
 
+/**
+ * Bloque de un turno ocupado. CalendarView filtra los turnos antes de armar
+ * los eventos, así que este componente solo recibe slots con status "occupied".
+ */
 export function SlotBlock({ slot, comfortable = false }: SlotBlockProps) {
   const timeRange = `${slot.start}–${slot.end}`
   const blockClass = comfortable
@@ -59,47 +63,6 @@ export function SlotBlock({ slot, comfortable = false }: SlotBlockProps) {
   const linkHint = hasHref ? (
     <span className="sr-only">{formatLongDate(slot.date)}. Abre en una nueva pestaña.</span>
   ) : null
-
-  if (slot.status === 'free') {
-    return (
-      <SlotWrapper
-        slot={slot}
-        href={href}
-        className={`${blockClass} group border-emerald-600 bg-totem-green-soft text-emerald-950 transition-colors hover:bg-[#DCEAD8] ${
-          hasHref ? 'cursor-pointer' : ''
-        }`}
-      >
-        <span className="flex flex-wrap items-baseline gap-x-1 font-semibold tabular-nums">
-          <time dateTime={`${slot.date}T${slot.start}`}>{timeRange}</time>
-          <span className="font-normal text-emerald-700">· Libre</span>
-        </span>
-        <span
-          className={`inline-flex items-center gap-0.5 font-semibold text-emerald-800 transition-colors group-hover:text-emerald-950 ${metaClass}`}
-        >
-          <WhatsAppIcon className={comfortable ? 'size-3.5 shrink-0' : 'size-3 shrink-0'} />
-          Consultar por WhatsApp
-        </span>
-        {linkHint}
-      </SlotWrapper>
-    )
-  }
-
-  if (slot.status === 'maintenance') {
-    return (
-      <SlotWrapper
-        slot={slot}
-        className={`${blockClass} cursor-default border-amber-400 bg-totem-amber-soft text-amber-950`}
-      >
-        <span className="flex flex-wrap items-baseline gap-x-1 font-semibold tabular-nums">
-          <time dateTime={`${slot.date}T${slot.start}`}>{timeRange}</time>
-          <span className="font-normal text-amber-800">· Mantenimiento</span>
-        </span>
-        {slot.note ? (
-          <span className={`line-clamp-1 text-amber-900 ${metaClass}`}>{slot.note}</span>
-        ) : null}
-      </SlotWrapper>
-    )
-  }
 
   const activity = slot.activity ?? 'Ocupado'
 
