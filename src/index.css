@@ -216,7 +216,7 @@
   color: #6f6557;
 }
 
-/* --- Em mobile el calendario necesita un poco más de aire --- */
+/* --- En mobile el calendario necesita un poco más de aire --- */
 @media (max-width: 767px) {
   .totem-calendar .fc .fc-list-day-cushion {
     padding: 0.5rem 0.25rem;
@@ -224,5 +224,10 @@
 
   .totem-calendar .fc .fc-list-event td {
     padding: 0.2rem 0;
+  }
+
+  /* El estado vacío no debe ocupar media pantalla en el teléfono. */
+  .totem-calendar .fc .fc-list-empty {
+    padding: 1.75rem 1rem;
   }
 }

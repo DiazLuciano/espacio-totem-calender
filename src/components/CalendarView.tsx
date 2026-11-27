@@ -126,14 +126,14 @@ export function CalendarView({ slots }: CalendarViewProps) {
               type="button"
               onClick={goToPrevious}
               aria-label={`${capitalize(period)} anterior`}
-              className="grid size-8 place-items-center rounded-full text-stone-600 transition-colors hover:bg-totem-cream hover:text-totem-ink focus-visible:ring-2 focus-visible:ring-totem-green"
+              className="grid size-9 place-items-center rounded-full text-stone-600 transition-colors hover:bg-totem-cream hover:text-totem-ink focus-visible:ring-2 focus-visible:ring-totem-green sm:size-8"
             >
               <ChevronLeftIcon className="size-4" />
             </button>
             <button
               type="button"
               onClick={goToToday}
-              className="h-8 rounded-full px-3 text-xs font-semibold text-totem-green transition-colors hover:bg-totem-green-soft focus-visible:ring-2 focus-visible:ring-totem-green"
+              className="h-9 rounded-full px-3 text-xs font-semibold text-totem-green transition-colors hover:bg-totem-green-soft focus-visible:ring-2 focus-visible:ring-totem-green sm:h-8"
             >
               Hoy
             </button>
@@ -141,7 +141,7 @@ export function CalendarView({ slots }: CalendarViewProps) {
               type="button"
               onClick={goToNext}
               aria-label={`${capitalize(period)} siguiente`}
-              className="grid size-8 place-items-center rounded-full text-stone-600 transition-colors hover:bg-totem-cream hover:text-totem-ink focus-visible:ring-2 focus-visible:ring-totem-green"
+              className="grid size-9 place-items-center rounded-full text-stone-600 transition-colors hover:bg-totem-cream hover:text-totem-ink focus-visible:ring-2 focus-visible:ring-totem-green sm:size-8"
             >
               <ChevronRightIcon className="size-4" />
             </button>
@@ -200,8 +200,8 @@ export function CalendarView({ slots }: CalendarViewProps) {
       </div>
 
       {isMobile ? (
-        <p className="mt-3 text-center text-[11px] text-stone-500">
-          Vista de agenda · deslizá para ver todos los turnos del mes
+        <p className="mt-3 text-center text-[11px] leading-snug text-stone-500">
+          Vista de agenda · turnos agrupados por día
         </p>
       ) : null}
     </div>
