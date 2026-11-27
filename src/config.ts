@@ -5,9 +5,8 @@
 
 /**
  * Número de WhatsApp en formato internacional, sin "+", espacios ni guiones.
- * Ejemplo para Argentina (Buenos Aires): "5491112345678".
- * ⚠️ Reemplazalo por el número real de Espacio Totem.
+ * Número real de Espacio Totem (Buenos Aires, Argentina).
  */
-export const WHATSAPP_NUMBER = '5491112345678'
+export const WHATSAPP_NUMBER = '5491123860408'
 
 export const BUSINESS_NAME = 'Espacio Totem'
