@@ -22,6 +22,26 @@ export function formatLongDate(date: string): string {
   return longDateFormatter.format(parseSlotDate(date))
 }
 
+/** "2026-11-25" → "Miércoles 25 de noviembre". */
+export function formatDayHeading(date: string): string {
+  const value = parseSlotDate(date)
+  const weekday = new Intl.DateTimeFormat('es-AR', { weekday: 'long' }).format(value)
+  const dayMonth = new Intl.DateTimeFormat('es-AR', {
+    day: 'numeric',
+    month: 'long',
+  }).format(value)
+
+  return capitalize(`${weekday} ${dayMonth}`)
+}
+
+/** Fecha de hoy en formato YYYY-MM-DD, sin corrimientos de zona horaria. */
+export function todayISO(): string {
+  const now = new Date()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${now.getFullYear()}-${month}-${day}`
+}
+
 /** Título legible para el encabezado del calendario. */
 export function formatMonthTitle(date: Date): string {
   return capitalize(

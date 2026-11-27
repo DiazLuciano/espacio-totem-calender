@@ -12,6 +12,8 @@ export default {
           'green-dark': '#2F5540',
           'green-soft': '#E7F0E5',
           'amber-soft': '#F7ECCB',
+          orange: '#FF7200',
+          'orange-ink': '#B85000',
         },
       },
       fontFamily: {

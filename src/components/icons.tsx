@@ -12,16 +12,6 @@ const strokeProps = {
   focusable: false,
 }
 
-export function TotemMark({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true" focusable="false">
-      <rect x="8.5" y="2.5" width="7" height="5" rx="2.5" />
-      <rect x="5" y="9.5" width="14" height="5" rx="2.5" opacity="0.9" />
-      <rect x="8.5" y="16.5" width="7" height="5" rx="2.5" opacity="0.75" />
-    </svg>
-  )
-}
-
 export function ChevronLeftIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className} {...strokeProps}>
